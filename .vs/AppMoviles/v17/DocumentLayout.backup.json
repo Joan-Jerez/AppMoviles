@@ -1,0 +1,84 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Latitude 5490\\Desktop\\MATRICES\\AppMoviles\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BD39DE59-26DA-49FA-B8D5-D9204573EBC5}|AppMoviles\\AppMoviles.csproj|c:\\users\\latitude 5490\\desktop\\matrices\\appmoviles\\appmoviles\\views\\catalogodetallepage.xaml||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{BD39DE59-26DA-49FA-B8D5-D9204573EBC5}|AppMoviles\\AppMoviles.csproj|solutionrelative:appmoviles\\views\\catalogodetallepage.xaml||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD39DE59-26DA-49FA-B8D5-D9204573EBC5}|AppMoviles\\AppMoviles.csproj|c:\\users\\latitude 5490\\desktop\\matrices\\appmoviles\\appmoviles\\viewmodels\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD39DE59-26DA-49FA-B8D5-D9204573EBC5}|AppMoviles\\AppMoviles.csproj|solutionrelative:appmoviles\\viewmodels\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 231,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HomeViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Latitude 5490\\Desktop\\MATRICES\\AppMoviles\\AppMoviles\\ViewModels\\HomeViewModel.cs",
+              "RelativeDocumentMoniker": "AppMoviles\\ViewModels\\HomeViewModel.cs",
+              "ToolTip": "C:\\Users\\Latitude 5490\\Desktop\\MATRICES\\AppMoviles\\AppMoviles\\ViewModels\\HomeViewModel.cs",
+              "RelativeToolTip": "AppMoviles\\ViewModels\\HomeViewModel.cs",
+              "ViewState": "AgIAAIEAAAAAAAAAAAAmwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T22:05:10.842Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CatalogoDetallePage.xaml",
+              "DocumentMoniker": "C:\\Users\\Latitude 5490\\Desktop\\MATRICES\\AppMoviles\\AppMoviles\\Views\\CatalogoDetallePage.xaml",
+              "RelativeDocumentMoniker": "AppMoviles\\Views\\CatalogoDetallePage.xaml",
+              "ToolTip": "C:\\Users\\Latitude 5490\\Desktop\\MATRICES\\AppMoviles\\AppMoviles\\Views\\CatalogoDetallePage.xaml*",
+              "RelativeToolTip": "AppMoviles\\Views\\CatalogoDetallePage.xaml*",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAMwDUAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-22T22:14:57.355Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedHeight": 169,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:5:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppMoviles.Views.CatalogoPage"
+             Title="Catálogo de Vehículos"
+             BackgroundColor="#f5f5f5">
+
+    <Grid RowDefinitions="auto,auto,*,auto" Padding="15" RowSpacing="10">
+
+        <!-- Título -->
+        <Label Grid.Row="0" 
+               Text="Catálogo de Vehículos" 
+               FontSize="24" 
+               FontAttributes="Bold"
+               TextColor="#333"/>
+
+        <!-- Filtros -->
+        <VerticalStackLayout Grid.Row="1" Spacing="8">
+            <Label Text="Filtros de Búsqueda" FontAttributes="Bold" FontSize="16" TextColor="#666"/>
+
+            <Entry Placeholder="Marca" 
+                   Text="{Binding MarcaFiltro}"
+                   PlaceholderColor="#999"
+                   BackgroundColor="White"
+                   Padding="10"
+                   CornerRadius="5"/>
+
+            <Entry Placeholder="Modelo" 
+                   Text="{Binding ModeloFiltro}"
+                   PlaceholderColor="#999"
+                   BackgroundColor="White"
+                   Padding="10"
+                   CornerRadius="5"/>
+
+            <HorizontalStackLayout Spacing="8">
+                <Entry Placeholder="Año" 
+                       Text="{Binding AnioFiltro}"
+                       PlaceholderColor="#999"
+                       BackgroundColor="White"
+                       Padding="10"
+                       CornerRadius="5"
+                       Keyboard="Numeric"
+                       FlexLayout.Basis="50%"/>
+
+                <Entry Placeholder="Precio Mín" 
+                       Text="{Binding PrecioMinFiltro}"
+                       PlaceholderColor="#999"
+                       BackgroundColor="White"
+                       Padding="10"
+                       CornerRadius="5"
+                       Keyboard="Numeric"
+                       FlexLayout.Basis="50%"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="8">
+                <Entry Placeholder="Precio Máx" 
+                       Text="{Binding PrecioMaxFiltro}"
+                       PlaceholderColor="#999"
+                       BackgroundColor="White"
+                       Padding="10"
+                       CornerRadius="5"
+                       Keyboard="Numeric"
+                       FlexLayout.Basis="50%"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Buscar" 
+                        Command="{Binding CargarCatalogoCommand}"
+                        BackgroundColor="#512BD4"
+                        TextColor="White"
+                        Padding="15,10"
+                        CornerRadius="5"
+                        FlexLayout.Basis="50%"/>
+
+                <Button Text="Limpiar" 
+                        Command="{Binding LimpiarFiltrosCommand}"
+                        BackgroundColor="#999"
+                        TextColor="White"
+                        Padding="15,10"
+                        CornerRadius="5"
+                        FlexLayout.Basis="50%"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <!-- Lista de Vehículos -->
+        <RefreshView Grid.Row="2" 
+                     Command="{Binding CargarCatalogoCommand}"
+                     IsRefreshing="{Binding IsLoading}"
+                     Margin="0,10,0,0">
+            <VerticalStackLayout>
+                <!-- Indicador de Carga -->
+                <ActivityIndicator IsRunning="{Binding IsLoading}" 
+                                   IsVisible="{Binding IsLoading}"
+                                   Color="#512BD4"
+                                   Scale="1.5"
+                                   Margin="0,20"/>
+
+                <!-- Mensaje Sin Vehículos -->
+                <VerticalStackLayout IsVisible="{Binding SinVehiculos}"
+                                     VerticalOptions="CenterAndExpand"
+                                     HorizontalOptions="CenterAndExpand"
+                                     Spacing="10">
+                    <Label Text="??" FontSize="48" HorizontalTextAlignment="Center"/>
+                    <Label Text="{Binding ErrorMessage}" 
+                           FontSize="14" 
+                           TextColor="#666"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- CollectionView con Vehículos -->
+                <CollectionView ItemsSource="{Binding Vehiculos}"
+                                IsVisible="{Binding SinVehiculos, Converter={StaticResource InvertedBoolConverter}}"
+                                SelectionMode="Single"
+                                SelectionChangedCommand="{Binding IrDetalleCommand}"
+                                SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame CornerRadius="10" 
+                                   Padding="0" 
+                                   HasShadow="True"
+                                   BorderColor="#ddd"
+                                   BackgroundColor="White">
+                                <Grid ColumnDefinitions="120,*" ColumnSpacing="10" Padding="10">
+                                    <!-- Imagen -->
+                                    <Image Grid.Column="0"
+                                           Source="{Binding ImagenUrl}"
+                                           Aspect="AspectFill"
+                                           CornerRadius="8"/>
+
+                                    <!-- Información -->
+                                    <VerticalStackLayout Grid.Column="1" Spacing="5" VerticalOptions="Center">
+                                        <Label Text="{Binding Marca, StringFormat='{0}'}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="#333"/>
+
+                                        <Label Text="{Binding Modelo}"
+                                               FontSize="14"
+                                               TextColor="#666"/>
+
+                                        <HorizontalStackLayout Spacing="15">
+                                            <Label Text="{Binding Anio, StringFormat='Año: {0}'}"
+                                                   FontSize="12"
+                                                   TextColor="#999"/>
+
+                                            <Label Text="{Binding Precio, StringFormat='${0:F2}'}"
+                                                   FontSize="14"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#512BD4"/>
+                                        </HorizontalStackLayout>
+
+                                        <Label Text="{Binding DescripcionCorta}"
+                                               FontSize="12"
+                                               TextColor="#999"
+                                               LineBreakMode="TailTruncation"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </RefreshView>
+
+        <!-- Controles de Paginación -->
+        <HorizontalStackLayout Grid.Row="3" 
+                               Spacing="8" 
+                               HorizontalOptions="CenterAndExpand"
+                               IsVisible="{Binding SinVehiculos, Converter={StaticResource InvertedBoolConverter}}">
+            <Button Text="? Anterior" 
+                    Command="{Binding PaginaAnteriorCommand}"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    Padding="15,10"
+                    CornerRadius="5"/>
+
+            <Label Text="{Binding PaginaActual, StringFormat='Página {0}'}"
+                   VerticalOptions="Center"
+                   FontSize="14"
+                   TextColor="#333"/>
+
+            <Button Text="Siguiente ?" 
+                    Command="{Binding SiguientePaginaCommand}"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    Padding="15,10"
+                    CornerRadius="5"/>
+
+            <Button Text="Volver" 
+                    Command="{Binding VolverCommand}"
+                    BackgroundColor="#666"
+                    TextColor="White"
+                    Padding="15,10"
+                    CornerRadius="5"/>
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppMoviles.Views.RegisterPage"
+             Title="Registro">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Crear Cuenta"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Entry Placeholder="Matrícula" 
+               Text="{Binding Matricula}" 
+               Keyboard="Default" />
+
+        <Entry Placeholder="Contraseña (mínimo 6 caracteres)" 
+               IsPassword="True" 
+               Text="{Binding Contrasena}" />
+
+        <Label Text="{Binding ErrorMessage}"
+               TextColor="Red"
+               FontSize="12"
+               Margin="0,5,0,0" />
+
+        <Button Text="Registrar"
+                Command="{Binding RegisterCommand}"
+                Margin="0,10,0,0" />
+
+        <Button Text="Volver al Login"
+                Command="{Binding GoBackCommand}"
+                BackgroundColor="Transparent"
+                TextColor="Blue"
+                Margin="0,5,0,0" />
+    </VerticalStackLayout>
+</ContentPage>

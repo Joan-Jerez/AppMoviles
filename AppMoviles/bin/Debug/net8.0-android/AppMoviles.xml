@@ -1,0 +1,622 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AppMoviles</name>
+    </assembly>
+    <members>
+        <member name="T:AppMoviles.Converters.HtmlToPlainTextConverter">
+            <summary>
+            Convierte HTML a texto plano
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Converters.InvertedBoolConverter">
+            <summary>
+            Invierte un valor booleano
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Converters.IsEmptyStringConverter">
+            <summary>
+            Verifica si un string está vacío
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Converters.IsNotEmptyStringConverter">
+            <summary>
+            Verifica si un string no está vacío
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Converters.IsNotNullConverter">
+            <summary>
+            Verifica si un objeto no es nulo
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Converters.StringToBoolConverter">
+            <summary>
+            Convierte un string a booleano
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Helpers.Converters.InvertedBoolConverter">
+            <summary>
+            Invierte un valor booleano
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Helpers.Converters.IsNotEmptyStringConverter">
+            <summary>
+            Verifica si un string no está vacío
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Helpers.Converters.IsNotNullConverter">
+            <summary>
+            Verifica si un objeto no es nulo
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Helpers.Converters.TabButtonColorConverter">
+            <summary>
+            Determina el color del botón de tab
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.ApiResponse`1">
+            <summary>
+            Respuesta genérica de la API
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.LoginRequest">
+            <summary>
+            Solicitud para login
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.ChangePasswordRequest">
+            <summary>
+            Solicitud para cambiar contraseña
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.RefreshTokenRequest">
+            <summary>
+            Solicitud para refrescar token
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.ForgotPasswordRequest">
+            <summary>
+            Solicitud para recuperar contraseña
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.RegisterRequest">
+            <summary>
+            Solicitud para registrar usuario
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.LoginResponse">
+            <summary>
+            Respuesta de login con datos del usuario
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.UsuarioData">
+            <summary>
+            Datos del usuario después del login
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.OlvidarClaveResponse">
+            <summary>
+            Respuesta para recuperar contraseña
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.CambiarClaveResponse">
+            <summary>
+            Respuesta para cambiar contraseña
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.Vehiculo">
+            <summary>
+            Vehículo del catálogo
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.CatalogoResponse">
+            <summary>
+            Respuesta del listado de catálogo con paginación
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.Especificaciones">
+            <summary>
+            Especificaciones del vehículo (dinámicas)
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.VehiculoDetalle">
+            <summary>
+            Detalle completo de un vehículo
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.VehiculoDetalleResponse">
+            <summary>
+            Respuesta del detalle de vehículo
+            </summary>
+        </member>
+        <member name="T:AppMoviles.Models.CatalogoBusquedaParams">
+            <summary>
+            Parámetros de búsqueda del catálogo
+            </summary>
+        </member>
+        <member name="M:AppMoviles.Services.AuthService.Register(System.String)">
+            <summary>
+            Registra un usuario con su matrícula
+            </summary>
+        </member>
+        <member name="M:AppMoviles.Services.AuthService.Activate(System.String,System.String)">
+            <summary>
+            Activa la cuenta con el token recibido y establece la contraseña
+            </summary>
+        </member>
+        <member name="M:AppMoviles.Services.AuthService.Login(System.String,System.String)">
+            <summary>
+            Inicia sesión con matrícula y contraseña
+            </summary>
+        </member>
+        <member name="M:AppMoviles.Services.AuthService.RefreshToken(System.String)">
+            <summary>
+            Refresca el token
+            </summary>
+        </member>
+        <member name="M:AppMoviles.Services.AuthService.OlvidarClave(System.String)">
+            <summary>
+            Solicita restablecimiento de contraseña (genera clave temporal)
+            </summary>
+        </member>
+        <member name="M:AppMoviles.Services.AuthService.CambiarClave(System.String,System.String)">
+            <summary>
+            Cambia la contraseña del usuario autenticado
+            Requiere: Authorization Bearer token
+            </summary>
+        </member>
+        <member name="M:AppMoviles.Services.AuthService.GetPerfil">
+            <summary>
+            Obtiene el perfil del usuario autenticado
+            </summary>
+        </member>
+        <member name="M:AppMoviles.Services.CatalogoService.GetCatalogo(AppMoviles.Models.CatalogoBusquedaParams)">
+            <summary>
+            Obtiene el listado de vehículos del catálogo con filtros opcionales
+            </summary>
+        </member>
+        <member name="M:AppMoviles.Services.CatalogoService.GetVehiculoDetalle(System.Int32)">
+            <summary>
+            Obtiene el detalle completo de un vehículo
+            </summary>
+        </member>
+        <member name="M:AppMoviles.Services.CatalogoService.BuildQueryString(AppMoviles.Models.CatalogoBusquedaParams)">
+            <summary>
+            Construye la cadena de query parameters
+            </summary>
+        </member>
+        <member name="M:AppMoviles.Services.NoticiaService.GetNoticias">
+            <summary>
+            Obtiene las últimas 10 noticias de vehículos
+            </summary>
+        </member>
+        <member name="M:AppMoviles.Services.NoticiaService.GetNoticiaDetalle(System.Int32)">
+            <summary>
+            Obtiene el detalle completo de una noticia
+            </summary>
+        </member>
+        <member name="M:AppMoviles.Services.ProfileService.GetPerfil">
+            <summary>
+            Obtiene el perfil del usuario autenticado
+            </summary>
+        </member>
+        <member name="M:AppMoviles.Services.ProfileService.SubirFotoPerfil(System.String)">
+            <summary>
+            Sube la foto de perfil del usuario
+            </summary>
+        </member>
+        <member name="M:AppMoviles.Services.VideoService.GetVideos">
+            <summary>
+            Obtiene la lista de videos de cuidado y mantenimiento vehicular
+            </summary>
+        </member>
+        <member name="T:AppMoviles.ViewModels.CatalogoDetalleViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoDetalleViewModel.Vehiculo">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoDetalleViewModel.vehiculo"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoDetalleViewModel.IsLoading">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoDetalleViewModel.isLoading"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoDetalleViewModel.ErrorMessage">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoDetalleViewModel.errorMessage"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoDetalleViewModel.TieneError">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoDetalleViewModel.tieneError"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoDetalleViewModel.Imagenes">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoDetalleViewModel.imagenes"/>
+        </member>
+        <member name="T:AppMoviles.ViewModels.CatalogoViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoViewModel.Vehiculos">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoViewModel.vehiculos"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoViewModel.IsLoading">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoViewModel.isLoading"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoViewModel.SinVehiculos">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoViewModel.sinVehiculos"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoViewModel.ErrorMessage">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoViewModel.errorMessage"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoViewModel.MarcaFiltro">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoViewModel.marcaFiltro"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoViewModel.ModeloFiltro">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoViewModel.modeloFiltro"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoViewModel.AnioFiltro">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoViewModel.anioFiltro"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoViewModel.PrecioMinFiltro">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoViewModel.precioMinFiltro"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoViewModel.PrecioMaxFiltro">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoViewModel.precioMaxFiltro"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoViewModel.PaginaActual">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoViewModel.paginaActual"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoViewModel.TotalRegistros">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoViewModel.totalRegistros"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.CatalogoViewModel.RegistrosPorPagina">
+            <inheritdoc cref="F:AppMoviles.ViewModels.CatalogoViewModel.registrosPorPagina"/>
+        </member>
+        <member name="T:AppMoviles.ViewModels.ChangePasswordViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ChangePasswordViewModel.ClaveActual">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ChangePasswordViewModel.claveActual"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ChangePasswordViewModel.ClaveNueva">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ChangePasswordViewModel.claveNueva"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ChangePasswordViewModel.ClaveConfirm">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ChangePasswordViewModel.claveConfirm"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ChangePasswordViewModel.ErrorMessage">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ChangePasswordViewModel.errorMessage"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ChangePasswordViewModel.Mensaje">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ChangePasswordViewModel.mensaje"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ChangePasswordViewModel.IsLoading">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ChangePasswordViewModel.isLoading"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ChangePasswordViewModel.ShowSuccessMessage">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ChangePasswordViewModel.showSuccessMessage"/>
+        </member>
+        <member name="T:AppMoviles.ViewModels.ForgotPasswordViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ForgotPasswordViewModel.Matricula">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ForgotPasswordViewModel.matricula"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ForgotPasswordViewModel.Mensaje">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ForgotPasswordViewModel.mensaje"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ForgotPasswordViewModel.ErrorMessage">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ForgotPasswordViewModel.errorMessage"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ForgotPasswordViewModel.IsLoading">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ForgotPasswordViewModel.isLoading"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ForgotPasswordViewModel.ShowSuccessMessage">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ForgotPasswordViewModel.showSuccessMessage"/>
+        </member>
+        <member name="T:AppMoviles.ViewModels.HomeViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.HomeViewModel.Nombre">
+            <inheritdoc cref="F:AppMoviles.ViewModels.HomeViewModel.nombre"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.HomeViewModel.Correo">
+            <inheritdoc cref="F:AppMoviles.ViewModels.HomeViewModel.correo"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.HomeViewModel.FotoUrl">
+            <inheritdoc cref="F:AppMoviles.ViewModels.HomeViewModel.fotoUrl"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.HomeViewModel.IsLoading">
+            <inheritdoc cref="F:AppMoviles.ViewModels.HomeViewModel.isLoading"/>
+        </member>
+        <member name="T:AppMoviles.ViewModels.LoginViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.LoginViewModel.Matricula">
+            <inheritdoc cref="F:AppMoviles.ViewModels.LoginViewModel.matricula"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.LoginViewModel.Contrasena">
+            <inheritdoc cref="F:AppMoviles.ViewModels.LoginViewModel.contrasena"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.LoginViewModel.ErrorMessage">
+            <inheritdoc cref="F:AppMoviles.ViewModels.LoginViewModel.errorMessage"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.LoginViewModel.IsLoading">
+            <inheritdoc cref="F:AppMoviles.ViewModels.LoginViewModel.isLoading"/>
+        </member>
+        <member name="T:AppMoviles.ViewModels.NoticiaDetalleViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.NoticiaDetalleViewModel.Noticia">
+            <inheritdoc cref="F:AppMoviles.ViewModels.NoticiaDetalleViewModel.noticia"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.NoticiaDetalleViewModel.IsLoading">
+            <inheritdoc cref="F:AppMoviles.ViewModels.NoticiaDetalleViewModel.isLoading"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.NoticiaDetalleViewModel.ErrorMessage">
+            <inheritdoc cref="F:AppMoviles.ViewModels.NoticiaDetalleViewModel.errorMessage"/>
+        </member>
+        <member name="T:AppMoviles.ViewModels.NoticiasViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.NoticiasViewModel.Noticias">
+            <inheritdoc cref="F:AppMoviles.ViewModels.NoticiasViewModel.noticias"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.NoticiasViewModel.IsLoading">
+            <inheritdoc cref="F:AppMoviles.ViewModels.NoticiasViewModel.isLoading"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.NoticiasViewModel.ErrorMessage">
+            <inheritdoc cref="F:AppMoviles.ViewModels.NoticiasViewModel.errorMessage"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.NoticiasViewModel.SinNoticias">
+            <inheritdoc cref="F:AppMoviles.ViewModels.NoticiasViewModel.sinNoticias"/>
+        </member>
+        <member name="T:AppMoviles.ViewModels.ProfileViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ProfileViewModel.Nombre">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ProfileViewModel.nombre"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ProfileViewModel.Apellido">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ProfileViewModel.apellido"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ProfileViewModel.Correo">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ProfileViewModel.correo"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ProfileViewModel.Matricula">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ProfileViewModel.matricula"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ProfileViewModel.FotoUrl">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ProfileViewModel.fotoUrl"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ProfileViewModel.ErrorMessage">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ProfileViewModel.errorMessage"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.ProfileViewModel.IsLoading">
+            <inheritdoc cref="F:AppMoviles.ViewModels.ProfileViewModel.isLoading"/>
+        </member>
+        <member name="T:AppMoviles.ViewModels.RegisterViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.RegisterViewModel.Matricula">
+            <inheritdoc cref="F:AppMoviles.ViewModels.RegisterViewModel.matricula"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.RegisterViewModel.Contrasena">
+            <inheritdoc cref="F:AppMoviles.ViewModels.RegisterViewModel.contrasena"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.RegisterViewModel.ErrorMessage">
+            <inheritdoc cref="F:AppMoviles.ViewModels.RegisterViewModel.errorMessage"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.RegisterViewModel.IsLoading">
+            <inheritdoc cref="F:AppMoviles.ViewModels.RegisterViewModel.isLoading"/>
+        </member>
+        <member name="T:AppMoviles.ViewModels.VideosViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.VideosViewModel.Videos">
+            <inheritdoc cref="F:AppMoviles.ViewModels.VideosViewModel.videos"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.VideosViewModel.IsLoading">
+            <inheritdoc cref="F:AppMoviles.ViewModels.VideosViewModel.isLoading"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.VideosViewModel.ErrorMessage">
+            <inheritdoc cref="F:AppMoviles.ViewModels.VideosViewModel.errorMessage"/>
+        </member>
+        <member name="P:AppMoviles.ViewModels.VideosViewModel.SinVideos">
+            <inheritdoc cref="F:AppMoviles.ViewModels.VideosViewModel.sinVideos"/>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Vehiculo">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Vehiculo" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsLoading">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsLoading" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ErrorMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ErrorMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TieneError">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TieneError" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Imagenes">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Imagenes" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Vehiculos">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Vehiculos" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SinVehiculos">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SinVehiculos" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.MarcaFiltro">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "MarcaFiltro" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ModeloFiltro">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ModeloFiltro" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.AnioFiltro">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "AnioFiltro" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PrecioMinFiltro">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PrecioMinFiltro" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PrecioMaxFiltro">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PrecioMaxFiltro" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PaginaActual">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PaginaActual" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TotalRegistros">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TotalRegistros" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RegistrosPorPagina">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RegistrosPorPagina" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ClaveActual">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ClaveActual" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ClaveNueva">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ClaveNueva" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ClaveConfirm">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ClaveConfirm" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Mensaje">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Mensaje" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ShowSuccessMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ShowSuccessMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Matricula">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Matricula" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Nombre">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Nombre" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Correo">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Correo" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.FotoUrl">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "FotoUrl" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Contrasena">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Contrasena" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Noticia">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Noticia" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Noticias">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Noticias" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SinNoticias">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SinNoticias" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Apellido">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Apellido" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Videos">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Videos" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SinVideos">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SinVideos" generated properties.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Vehiculo">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Vehiculo" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsLoading">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsLoading" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ErrorMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ErrorMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TieneError">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TieneError" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Imagenes">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Imagenes" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Vehiculos">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Vehiculos" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SinVehiculos">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SinVehiculos" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.MarcaFiltro">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "MarcaFiltro" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ModeloFiltro">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ModeloFiltro" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AnioFiltro">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AnioFiltro" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PrecioMinFiltro">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PrecioMinFiltro" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PrecioMaxFiltro">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PrecioMaxFiltro" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PaginaActual">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PaginaActual" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TotalRegistros">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TotalRegistros" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RegistrosPorPagina">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RegistrosPorPagina" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ClaveActual">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ClaveActual" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ClaveNueva">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ClaveNueva" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ClaveConfirm">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ClaveConfirm" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Mensaje">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Mensaje" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ShowSuccessMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ShowSuccessMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Matricula">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Matricula" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Nombre">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Nombre" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Correo">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Correo" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.FotoUrl">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "FotoUrl" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Contrasena">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Contrasena" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Noticia">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Noticia" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Noticias">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Noticias" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SinNoticias">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SinNoticias" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Apellido">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Apellido" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Videos">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Videos" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SinVideos">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SinVideos" generated properties.</summary>
+        </member>
+    </members>
+</doc>

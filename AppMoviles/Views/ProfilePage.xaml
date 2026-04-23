@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppMoviles.Views.ProfilePage"
+             Title="Mi Perfil">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <!-- Foto de Perfil -->
+        <Frame BorderColor="Gray" CornerRadius="50" Padding="0" HasShadow="True"
+               HorizontalOptions="Center" WidthRequest="100" HeightRequest="100">
+            <Image Source="{Binding FotoUrl}"
+                   Aspect="AspectFill" />
+        </Frame>
+
+        <!-- Nombre y Apellido -->
+        <Label Text="{Binding Nombre, StringFormat='Hola, {0}'}"
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <!-- Informacion de Usuario -->
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Informacion Personal" FontSize="16" FontAttributes="Bold" />
+
+            <VerticalStackLayout Padding="10" Spacing="5">
+                <Label Text="Nombre:" FontAttributes="Bold" FontSize="12" />
+                <Label Text="{Binding Nombre}" FontSize="14" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Padding="10" Spacing="5">
+                <Label Text="Apellido:" FontAttributes="Bold" FontSize="12" />
+                <Label Text="{Binding Apellido}" FontSize="14" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Padding="10" Spacing="5">
+                <Label Text="Matricula:" FontAttributes="Bold" FontSize="12" />
+                <Label Text="{Binding Matricula}" FontSize="14" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Padding="10" Spacing="5">
+                <Label Text="Correo:" FontAttributes="Bold" FontSize="12" />
+                <Label Text="{Binding Correo}" FontSize="14" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+        <!-- Mensajes de Error -->
+        <Label Text="{Binding ErrorMessage}"
+               TextColor="Red"
+               FontSize="12"
+               IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}" />
+
+        <!-- Botones de Acciones -->
+        <VerticalStackLayout Spacing="10">
+            <Button Text="Cambiar Foto"
+                    Command="{Binding CambiarFotoCommand}"
+                    IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}" />
+
+            <Button Text="Cambiar Contrasena"
+                    Command="{Binding CambiarClaveCommand}"
+                    IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}" />
+
+            <Button Text="Cerrar Sesion"
+                    Command="{Binding SalirCommand}"
+                    BackgroundColor="Red" />
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppMoviles.Views.HomePage"
+             Title="Inicio"
+             BackgroundColor="#1A1A1A">
+
+    <Grid RowDefinitions="Auto,*" Padding="0" RowSpacing="0">
+        <!-- Header con Perfil -->
+        <Frame Grid.Row="0" 
+               BorderColor="Transparent" 
+               CornerRadius="0" 
+               Padding="20"
+               HasShadow="True"
+               BackgroundColor="#252525">
+            <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                <Border StrokeThickness="3"
+                        Stroke="#FF9500"
+                        StrokeShape="RoundRectangle 25,25,25,25"
+                        Padding="0"
+                        WidthRequest="50" 
+                        HeightRequest="50">
+                    <Image Source="{Binding FotoUrl}"
+                           Aspect="AspectFill" />
+                </Border>
+
+                <VerticalStackLayout VerticalOptions="Center" Spacing="3">
+                    <Label Text="{Binding Nombre, StringFormat='¡Bienvenido, {0}!'}"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#FFFFFF" />
+                    <Label Text="{Binding Correo}"
+                           FontSize="11"
+                           TextColor="#CCCCCC" />
+                </VerticalStackLayout>
+
+                <Button Text="👤 Perfil"
+                        Command="{Binding IrPerfilCommand}"
+                        HorizontalOptions="EndAndExpand"
+                        Padding="12,8"
+                        CornerRadius="20"
+                        BackgroundColor="#FF9500"
+                        TextColor="White"
+                        FontSize="12"
+                        FontAttributes="Bold" />
+            </HorizontalStackLayout>
+        </Frame>
+
+        <!-- Contenido Principal -->
+        <ScrollView Grid.Row="1" Padding="15">
+            <VerticalStackLayout Spacing="15">
+                <!-- Título Principal -->
+                <Label Text="Gestor Vehicular"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="#FF9500" />
+
+                <!-- SECCIÓN 1: Gestión de Vehículos - Expandible -->
+                <VerticalStackLayout Spacing="0" x:Name="VehiculosSection">
+                    <!-- Header Expandible -->
+                    <Border StrokeThickness="2"
+                            Stroke="#FF9500"
+                            StrokeShape="RoundRectangle 15,15,15,15"
+                            Padding="15"
+                            BackgroundColor="#252525">
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <Label Text="🚗 Gestión de Vehículos"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#FF9500"
+                                   VerticalOptions="Center" />
+                            <Label Text="▼"
+                                   FontSize="12"
+                                   TextColor="#FF9500"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="EndAndExpand"
+                                   x:Name="VehiculosIcon" />
+                        </HorizontalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnVehiculosHeaderTapped" />
+                        </Border.GestureRecognizers>
+                    </Border>
+
+                    <!-- Contenido Expandible -->
+                    <VerticalStackLayout x:Name="VehiculosContent" 
+                                        Padding="15,10,15,15" 
+                                        Spacing="10" 
+                                        BackgroundColor="#1F1F1F"
+                                        IsVisible="False">
+                        <!-- Fila 1: Vehículos y Tracking -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Border Grid.Column="0"
+                                    StrokeThickness="2"
+                                    Stroke="#FF9500"
+                                    StrokeShape="RoundRectangle 12,12,12,12"
+                                    Padding="0"
+                                    BackgroundColor="#2A2A2A">
+                                <Button Text="🚙 Vehículos"
+                                        Command="{Binding IrVehiculosCommand}"
+                                        BackgroundColor="#2A2A2A"
+                                        TextColor="#FFFFFF"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        Padding="15"
+                                        CornerRadius="10" />
+                            </Border>
+
+                            <Border Grid.Column="1"
+                                    StrokeThickness="2"
+                                    Stroke="#FF9500"
+                                    StrokeShape="RoundRectangle 12,12,12,12"
+                                    Padding="0"
+                                    BackgroundColor="#2A2A2A">
+                                <Button Text="📍 Tracking"
+                                        Command="{Binding IrTrackingCommand}"
+                                        BackgroundColor="#2A2A2A"
+                                        TextColor="#FFFFFF"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        Padding="15"
+                                        CornerRadius="10" />
+                            </Border>
+                        </Grid>
+
+                        <!-- Fila 2: Mantenimientos y Combustible -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Border Grid.Column="0"
+                                    StrokeThickness="2"
+                                    Stroke="#FF9500"
+                                    StrokeShape="RoundRectangle 12,12,12,12"
+                                    Padding="0"
+                                    BackgroundColor="#2A2A2A">
+                                <Button Text="🔧 Mantenimientos"
+                                        Command="{Binding IrMantenimientosCommand}"
+                                        BackgroundColor="#2A2A2A"
+                                        TextColor="#FFFFFF"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        Padding="15"
+                                        CornerRadius="10" />
+                            </Border>
+
+                            <Border Grid.Column="1"
+                                    StrokeThickness="2"
+                                    Stroke="#FF9500"
+                                    StrokeShape="RoundRectangle 12,12,12,12"
+                                    Padding="0"
+                                    BackgroundColor="#2A2A2A">
+                                <Button Text="⛽ Combustible"
+                                        Command="{Binding IrCombustibleCommand}"
+                                        BackgroundColor="#2A2A2A"
+                                        TextColor="#FFFFFF"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        Padding="15"
+                                        CornerRadius="10" />
+                            </Border>
+                        </Grid>
+
+                        <!-- Fila 3: Gomas, Gastos e Ingresos -->
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                            <Border Grid.Column="0"
+                                    StrokeThickness="2"
+                                    Stroke="#FF9500"
+                                    StrokeShape="RoundRectangle 12,12,12,12"
+                                    Padding="0"
+                                    BackgroundColor="#2A2A2A">
+                                <Button Text="🛞 Gomas"
+                                        Command="{Binding IrGomasCommand}"
+                                        BackgroundColor="#2A2A2A"
+                                        TextColor="#FFFFFF"
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        Padding="12"
+                                        CornerRadius="10" />
+                            </Border>
+
+                            <Border Grid.Column="1"
+                                    StrokeThickness="2"
+                                    Stroke="#FF9500"
+                                    StrokeShape="RoundRectangle 12,12,12,12"
+                                    Padding="0"
+                                    BackgroundColor="#2A2A2A">
+                                <Button Text="💰 Gastos"
+                                        Command="{Binding IrGastosCommand}"
+                                        BackgroundColor="#2A2A2A"
+                                        TextColor="#FFFFFF"
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        Padding="12"
+                                        CornerRadius="10" />
+                            </Border>
+
+                            <Border Grid.Column="2"
+                                    StrokeThickness="2"
+                                    Stroke="#FF9500"
+                                    StrokeShape="RoundRectangle 12,12,12,12"
+                                    Padding="0"
+                                    BackgroundColor="#2A2A2A">
+                                <Button Text="📈 Ingresos"
+                                        Command="{Binding IrIngresosCommand}"
+                                        BackgroundColor="#2A2A2A"
+                                        TextColor="#FFFFFF"
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        Padding="12"
+                                        CornerRadius="10" />
+                            </Border>
+                        </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- SECCIÓN 2: Comunidad e Información - Expandible -->
+                <VerticalStackLayout Spacing="0" x:Name="ComunidadSection">
+                    <!-- Header Expandible -->
+                    <Border StrokeThickness="2"
+                            Stroke="#FF9500"
+                            StrokeShape="RoundRectangle 15,15,15,15"
+                            Padding="15"
+                            BackgroundColor="#252525">
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <Label Text="📱 Comunidad e Información"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#FF9500"
+                                   VerticalOptions="Center" />
+                            <Label Text="▼"
+                                   FontSize="12"
+                                   TextColor="#FF9500"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="EndAndExpand"
+                                   x:Name="ComunidadIcon" />
+                        </HorizontalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnComunidadHeaderTapped" />
+                        </Border.GestureRecognizers>
+                    </Border>
+
+                    <!-- Contenido Expandible -->
+                    <VerticalStackLayout x:Name="ComunidadContent" 
+                                        Padding="15,10,15,15" 
+                                        Spacing="10" 
+                                        BackgroundColor="#1F1F1F"
+                                        IsVisible="False">
+                        <!-- Fila 1: Noticias y Foro -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Border Grid.Column="0"
+                                    StrokeThickness="2"
+                                    Stroke="#FF9500"
+                                    StrokeShape="RoundRectangle 12,12,12,12"
+                                    Padding="0"
+                                    BackgroundColor="#2A2A2A">
+                                <Button Text="📰 Noticias"
+                                        Command="{Binding IrNoticiasCommand}"
+                                        BackgroundColor="#2A2A2A"
+                                        TextColor="#FFFFFF"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        Padding="15"
+                                        CornerRadius="10" />
+                            </Border>
+
+                            <Border Grid.Column="1"
+                                    StrokeThickness="2"
+                                    Stroke="#FF9500"
+                                    StrokeShape="RoundRectangle 12,12,12,12"
+                                    Padding="0"
+                                    BackgroundColor="#2A2A2A">
+                                <Button Text="💬 Foro"
+                                        Command="{Binding IrForoCommand}"
+                                        BackgroundColor="#2A2A2A"
+                                        TextColor="#FFFFFF"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        Padding="15"
+                                        CornerRadius="10" />
+                            </Border>
+                        </Grid>
+
+                        <!-- Fila 2: Videos y Catálogo -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Border Grid.Column="0"
+                                    StrokeThickness="2"
+                                    Stroke="#FF9500"
+                                    StrokeShape="RoundRectangle 12,12,12,12"
+                                    Padding="0"
+                                    BackgroundColor="#2A2A2A">
+                                <Button Text="🎥 Videos"
+                                        Command="{Binding IrVideosCommand}"
+                                        BackgroundColor="#2A2A2A"
+                                        TextColor="#FFFFFF"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        Padding="15"
+                                        CornerRadius="10" />
+                            </Border>
+
+                            <Border Grid.Column="1"
+                                    StrokeThickness="2"
+                                    Stroke="#FF9500"
+                                    StrokeShape="RoundRectangle 12,12,12,12"
+                                    Padding="0"
+                                    BackgroundColor="#2A2A2A">
+                                <Button Text="📚 Catálogo"
+                                        Command="{Binding IrCatalogoCommand}"
+                                        BackgroundColor="#2A2A2A"
+                                        TextColor="#FFFFFF"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        Padding="15"
+                                        CornerRadius="10" />
+                            </Border>
+                        </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Botón Volver a Inicio (siempre visible) -->
+                <Button Text="🏠 Volver a Inicio"
+                        Command="{Binding VolverInicioCommand}"
+                        BackgroundColor="#FF9500"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        Padding="15"
+                        CornerRadius="12"
+                        Margin="0,10,0,20" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

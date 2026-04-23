@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppMoviles.Views.NoticiasPage"
+             Title="Noticias"
+             BackgroundColor="#1A1A1A">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="0" RowSpacing="0">
+        <!-- Header -->
+        <Frame Grid.Row="0"
+               BorderColor="Transparent"
+               CornerRadius="0"
+               Padding="15"
+               HasShadow="False"
+               BackgroundColor="#252525">
+            <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                <Button Text="Volver"
+                        Command="{Binding VolverCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="#FF9500"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        Padding="5" />
+                <Label Text="Noticias"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#FF9500"
+                       VerticalOptions="Center"
+                       HorizontalOptions="StartAndExpand" />
+            </HorizontalStackLayout>
+        </Frame>
+
+        <!-- Contenido Principal -->
+        <RefreshView Grid.Row="1" 
+                     Command="{Binding CargarNoticiasCommand}"
+                     IsRefreshing="{Binding IsLoading}">
+            <ScrollView>
+                <VerticalStackLayout Padding="15" Spacing="15">
+                    <!-- Loading -->
+                    <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                     IsVisible="{Binding IsLoading}"
+                                     Color="#FF9500"
+                                     Scale="1.5" />
+
+                    <!-- Sin Noticias -->
+                    <VerticalStackLayout IsVisible="{Binding SinNoticias}"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        Padding="20"
+                                        Spacing="10">
+                        <Label Text="SIN NOTICIAS"
+                               FontSize="48"
+                               HorizontalOptions="Center"
+                               TextColor="#FF9500"
+                               FontAttributes="Bold" />
+                        <Label Text="No hay noticias disponibles"
+                               FontSize="16"
+                               TextColor="#CCCCCC"
+                               HorizontalOptions="Center"
+                               FontAttributes="Bold" />
+                        <Label Text="{Binding ErrorMessage}"
+                               FontSize="12"
+                               TextColor="#999999"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+
+                    <!-- Lista de Noticias -->
+                    <CollectionView ItemsSource="{Binding Noticias}"
+                                   IsVisible="{Binding SinNoticias, Converter={StaticResource InvertedBoolConverter}}"
+                                   Margin="0,10,0,0">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Vertical" ItemSpacing="15" />
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame BorderColor="#FF9500"
+                                       CornerRadius="12"
+                                       Padding="0"
+                                       HasShadow="True"
+                                       BackgroundColor="#2A2A2A"
+                                       Margin="0,0,0,5">
+                                    <Grid RowDefinitions="Auto,Auto" ColumnSpacing="0" RowSpacing="0">
+                                        <!-- Imagen -->
+                                        <Frame Grid.Row="0"
+                                               Grid.ColumnSpan="2"
+                                               CornerRadius="12"
+                                               Padding="0"
+                                               BorderColor="Transparent"
+                                               HasShadow="False"
+                                               HeightRequest="200"
+                                               Margin="0">
+                                            <Image Source="{Binding ImagenUrl}"
+                                                   Aspect="AspectFill" />
+                                        </Frame>
+
+                                        <!-- Contenido -->
+                                        <VerticalStackLayout Grid.Row="1"
+                                                           Padding="12"
+                                                           Spacing="8">
+                                            <!-- Titulo -->
+                                            <Label Text="{Binding Titulo}"
+                                                   FontSize="14"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#FFFFFF"
+                                                   LineBreakMode="TailTruncation"
+                                                   MaxLines="2" />
+
+                                            <!-- Resumen -->
+                                            <Label Text="{Binding Resumen}"
+                                                   FontSize="12"
+                                                   TextColor="#CCCCCC"
+                                                   LineBreakMode="TailTruncation"
+                                                   MaxLines="2" />
+
+                                            <!-- Fecha y Fuente -->
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                                <Label Grid.Column="0"
+                                                       Text="{Binding Fecha, StringFormat='Fecha: {0}'}"
+                                                       FontSize="10"
+                                                       TextColor="#FF9500"
+                                                       FontAttributes="Bold" />
+                                                <Label Grid.Column="1"
+                                                       Text="{Binding Fuente, StringFormat='{0}'}"
+                                                       FontSize="10"
+                                                       TextColor="#999999"
+                                                       HorizontalTextAlignment="End" />
+                                            </Grid>
+
+                                            <!-- Boton Ver Detalle -->
+                                            <Button Text="Ver Completo"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.VerDetalleCommand}"
+                                                    CommandParameter="{Binding .}"
+                                                    BackgroundColor="#FF9500"
+                                                    TextColor="White"
+                                                    FontSize="12"
+                                                    FontAttributes="Bold"
+                                                    Padding="8,6"
+                                                    CornerRadius="6"
+                                                    Margin="0,5,0,0"
+                                                    HorizontalOptions="Start" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </ScrollView>
+        </RefreshView>
+
+        <!-- Footer -->
+        <Frame Grid.Row="2"
+               BorderColor="Transparent"
+               CornerRadius="0"
+               Padding="15"
+               HasShadow="False"
+               BackgroundColor="#252525">
+            <Label Text="Ultimas noticias del mundo automotriz dominicano"
+                   FontSize="12"
+                   TextColor="#999999"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+        </Frame>
+    </Grid>
+</ContentPage>
